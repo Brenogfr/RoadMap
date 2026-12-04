@@ -36,6 +36,7 @@ que problema resolve e como funciona por dentro, e não só acumular tecnologias
 | 08 · Testes automatizados | Em preparação |
 | 09 · Arquitetura de software | Em preparação |
 | 10 · Infraestrutura e produção | Em preparação |
+| 11 · IA Aplicada | Em preparação |
 
 Todo o código das aulas foi executado antes de ser publicado. As aulas de NestJS usam a
 versão 12 (projeto ESM, testes com Vitest).

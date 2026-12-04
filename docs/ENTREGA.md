@@ -4,7 +4,7 @@ Resumo da Etapa 7: o que foi construído, como foi verificado e o que ainda falt
 
 ## O que a ferramenta faz
 
-- **Roadmap visual** de 10 módulos e 110 conteúdos, com conexões em SVG, cores por módulo,
+- **Roadmap visual** de 11 módulos e 121 conteúdos, com conexões em SVG, cores por módulo,
   layout responsivo (lista no celular) e status discretos em cada card e módulo.
 - **Aulas completas** (seções A–F): introdução, explicação técnica com código comentado
   linha por linha, fluxo, exemplo prático executável com testes para o Thunder Client,
@@ -30,7 +30,7 @@ Resumo da Etapa 7: o que foi construído, como foi verificado e o que ainda falt
 | 01 · Fundamentos de programação Back-end | 12 | 8 questões | Servidor de notas sem framework |
 | 02 · NestJS e arquitetura inicial | 11 | 8 questões | Módulo de usuários do zero |
 | 03 · DTOs e validação | 10 | 8 questões | Cadastro de usuários validado |
-| 04 a 10 | estrutura (títulos e resumos) | a escrever | definido para cada módulo |
+| 04 a 11 | estrutura (títulos e resumos) | a escrever | definido para cada módulo |
 
 O Módulo 04 tem o projeto integrado (API de gerenciamento de produtos) definido.
 
@@ -39,7 +39,7 @@ O Módulo 04 tem o projeto integrado (API de gerenciamento de produtos) definido
 ```
 src/
 ├── types/          roadmap.ts (aulas), assessment.ts (avaliações), progress.ts (dados salvos)
-├── data/           m01/, m02/, m03/ (uma aula por arquivo + avaliação), modules/outline.ts (04–10)
+├── data/           m01/, m02/, m03/ (uma aula por arquivo + avaliação), modules/outline.ts (04–11)
 ├── lib/            progress.ts e grading.ts (regras puras), backup.ts, prefetch.ts, scrolling.ts
 ├── hooks/          useProgress (LocalStorage), useLazy (carregamento sob demanda), useReadingPosition
 └── components/     roadmap/, study/, assessment/, ui/
@@ -99,5 +99,6 @@ então basta adicionar o passo de deploy ao workflow e ativar o Pages nas config
 
 ## Próximos passos
 
-1. Conteúdo dos Módulos 04 a 10, em lotes de um módulo, com a skill `conteudo-de-estudo`.
-2. Depois de concluir boa parte da trilha: avaliar a inclusão de IA Aplicada, como previsto.
+1. Conteúdo dos Módulos 04 a 11, em lotes de um módulo, com a skill `conteudo-de-estudo`.
+2. Módulo 11 (IA Aplicada): os exemplos chamam uma API de modelo de verdade, então a
+   verificação do código exige uma chave de API no ambiente de testes.

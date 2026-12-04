@@ -1,7 +1,7 @@
 # Roadmap Back-end Engineering
 
 Ferramenta pessoal de estudos de Back-end (JavaScript, TypeScript, Node.js, NestJS,
-banco de dados, segurança, testes, arquitetura e infraestrutura). Uma única página:
+banco de dados, segurança, testes, arquitetura, infraestrutura e IA aplicada). Uma única página:
 roadmap visual, aulas, checklists, avaliações por módulo e progresso no navegador.
 
 O objetivo pedagógico é aprender a pensar como Back-end Engineer, não acumular tecnologias.
@@ -10,11 +10,12 @@ Todo conteúdo novo deve servir a isso.
 ## Regras do projeto
 
 - Uma página só. Sem back-end próprio, banco de dados, login, APIs externas ou integração com IA.
-- Sem IA Aplicada nesta versão.
+- IA Aplicada é conteúdo de estudo (Módulo 11): ensina a integrar modelos a um back-end.
+  A página em si continua sem nenhuma integração com IA.
 - Não adicionar dependências sem necessidade clara. Hoje: React, Tailwind CSS e lucide-react.
 - **A página deve continuar leve.** Conteúdo (aulas e avaliações) é carregado sob demanda
   com `import()`; nunca importe uma aula de forma estática em código da interface.
-  Referência atual do JS inicial: ~291 KB (~91 KB gzip). Se um build passar de ~300 KB,
+  Referência atual do JS inicial: ~294 KB (~92 KB gzip). Se um build passar de ~300 KB,
   investigue antes de seguir.
 - **Rolagem fluida:** não use `backdrop-filter`/`backdrop-blur` (nem sombras ou filtros
   animados) sobre áreas grandes ou que rolam: o navegador redesenha o efeito a cada quadro.
@@ -80,7 +81,7 @@ src/
 ## Conteúdo publicado
 
 - Módulo 01 (Fundamentos), Módulo 02 (NestJS) e Módulo 03 (DTOs e validação) completos, com avaliação.
-- Módulos 04–10: estrutura em `src/data/modules/outline.ts`.
+- Módulos 04–11: estrutura em `src/data/modules/outline.ts`.
 
 ## NestJS nas aulas (a partir do Módulo 02)
 
