@@ -1,7 +1,7 @@
 import type { Module, PracticeTask, Topic } from '../../types/roadmap'
 
 /**
- * Módulos 04 a 10: estrutura (títulos, resumos, exercícios).
+ * Módulos 04 a 11: estrutura (títulos, resumos, exercícios).
  * As aulas completas serão adicionadas em lotes, módulo a módulo.
  */
 
@@ -278,6 +278,52 @@ export const m10: Module = {
       'docker compose up sobe tudo do zero.',
       'Um push com teste quebrado falha no CI.',
       'Você explica quando o cache pode servir dado desatualizado.',
+    ],
+  }),
+}
+
+export const m11: Module = {
+  id: 'm11',
+  number: 11,
+  title: 'IA Aplicada',
+  label: 'IA Aplicada',
+  accent: 'gold',
+  description:
+    'Integrar modelos de linguagem a um back-end como qualquer outra dependência externa: entrada validada, saída verificada, custo medido, falhas tratadas e segurança desde o início.',
+  topics: [
+    t('m11-llms', 'Como um LLM funciona', 'Tokens, janela de contexto e por que a resposta não é determinística.'),
+    t('m11-api', 'API de um modelo', 'A requisição de mensagens, papéis, limites de tokens e motivos de parada.'),
+    t('m11-prompts', 'Prompts e instruções de sistema', 'Instruções claras, exemplos e contexto como parte do código.'),
+    t('m11-saida-estruturada', 'Saída estruturada', 'Pedir JSON com schema e validar como qualquer entrada externa.'),
+    t('m11-streaming', 'Streaming', 'Enviar a resposta aos poucos com Server-Sent Events no NestJS.'),
+    t('m11-tools', 'Tool use', 'Deixar o modelo chamar funções do seu back-end, com validação e limites.'),
+    t('m11-rag', 'RAG e busca semântica', 'Embeddings, busca por similaridade e respostas baseadas nos seus dados.'),
+    t('m11-custo', 'Custo, tokens e cache', 'Medir tokens por requisição, cache de prompt e quando usar um modelo menor.'),
+    t('m11-confiabilidade', 'Confiabilidade', 'Timeouts, retries, limites de taxa (429) e o que fazer quando o modelo falha.'),
+    t('m11-seguranca', 'Segurança em IA', 'Prompt injection, chaves fora do código e dados sensíveis nos prompts.'),
+    t('m11-avaliacao', 'Avaliação e testes', 'Mockar o modelo nos testes e medir a qualidade com casos de avaliação.'),
+  ],
+  practice: exercise({
+    title: 'Assistente da API de produtos',
+    description:
+      'Adicionar à API de produtos recursos com um modelo de linguagem, tratando o modelo como uma dependência externa injetável, testável e com custo controlado.',
+    requirements: [
+      'Um provider injetável que encapsula o cliente do modelo, com a chave lida de variável de ambiente.',
+      'POST /produtos/:id/descricao: gera uma descrição em JSON (titulo, resumo, destaques) validada por um DTO antes de salvar.',
+      'GET /produtos/busca?pergunta=...: responde com base nos produtos cadastrados (RAG), citando os ids usados.',
+      'Streaming da resposta da busca com Server-Sent Events.',
+      'Timeout, tratamento de 429 e uma resposta clara (503) quando o modelo estiver indisponível.',
+      'Log de tokens de entrada e saída por requisição.',
+    ],
+    doneWhen: [
+      'Os testes rodam sem chamar o modelo de verdade (provider mockado com vi.fn()).',
+      'Uma resposta do modelo fora do schema é recusada, e não salva.',
+      'Um texto de produto com instruções maliciosas não muda o comportamento do assistente.',
+      'Você sabe estimar quanto custa cada chamada e explicar como reduzir esse custo.',
+    ],
+    hints: [
+      'Comece pelo contrato: o DTO da saída esperada antes do prompt.',
+      'Trate o texto vindo do modelo exatamente como o corpo de uma requisição: nunca confie sem validar.',
     ],
   }),
 }
